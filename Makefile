@@ -3,6 +3,7 @@ empty:=
 space:= $(empty) $(empty)
 _libs := $(wildcard lib/*.jar)
 libs := $(subst $(space),$(colon),$(_libs))
+LAZYBOX := /home/yyu/.programs/plugged/lazybox/bin/lazybox
 
 hn := $(shell uname -n)
 KT := kotlinc
@@ -59,7 +60,7 @@ android_sync_post:
 sdk_sync:
 	cd $(CITY)/$(theCmd)/s && repo sync --force-sync
 sdk_post_sync:
-	cd $(CITY)/$(theCmd)/s/ && lazybox repo_lfs
+	cd $(CITY)/$(theCmd)/s/ && $(LAZYBOX) repo_lfs
 	#git -C $(CITY)/$(theCmd)/s/drm/playready lfs pull
 	#test -d $(CITY)/$(theCmd)/s/synap/release          && git -C $(CITY)/$(theCmd)/s/synap/release lfs pull || exit 0
 	#test -d $(CITY)/$(theCmd)/s/synap/vsi_npu_sw_stack && git -C $(CITY)/$(theCmd)/s/synap/vsi_npu_sw_stack lfs pull || exit 0
@@ -289,7 +290,7 @@ android_post_sync_dolphin_U_trunk_AOSP_34:
 sdk_post_sync_dolphin_U_trunk_AOSP_34: sdk_post_sync sdk_post_sync_U
 	echo SKIP
 android_build_dolphin_U_trunk_AOSP_34:
-	cd $(CITY)/$(theCmd)/android_u/ && lazybox repo_lfs
+	cd $(CITY)/$(theCmd)/android_u/ && $(LAZYBOX) repo_lfs
 	cd $(CITY)/$(theCmd)/android_u && ./vendor/synaptics/build/build_androidtv \
 		-p vendor/synaptics/platypus/configs/aosp_platypus_ul_rdk \
 		-m ../s
